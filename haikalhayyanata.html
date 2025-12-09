@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Haikal Hayyanata</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"> <!-- Untuk ikon -->
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #2c3e50, #34495e, #151515);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            color: #fff;
+            text-align: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="20" cy="30" r="0.5" fill="rgba(255,255,255,0.05)"/><circle cx="80" cy="70" r="0.8" fill="rgba(255,255,255,0.08)"/><circle cx="60" cy="20" r="0.6" fill="rgba(255,255,255,0.06)"/><circle cx="30" cy="80" r="0.7" fill="rgba(255,255,255,0.07)"/></svg>') repeat;
+            animation: twinkle 5s ease-in-out infinite alternate;
+            pointer-events: none;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.3; }
+            100% { opacity: 0.8; }
+        }
+        header {
+            padding: 60px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 1;
+        }
+        .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .profile img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid #ffd700;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            transition: transform 0.3s;
+        }
+        .profile img:hover {
+            transform: scale(1.1);
+        }
+        .contact {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            font-size: 1.1em;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .contact p {
+            margin: 0;
+            padding: 10px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            text-align: center;
+            min-width: 180px;
+            flex: 1 1 auto;
+        }
+        .contact a {
+            color: #ffd700;
+            text-decoration: none;
+        }
+        .contact a:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            font-size: 2.8em;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .intro {
+            max-width: 800px;
+            margin: 20px auto;
+            font-size: 1.1em;
+            line-height: 1.6;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        section {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        .section-title {
+            font-size: 2em;
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+        .job {
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(0, 0, 0, 0.2) 100%);
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 20px;
+            border: 3px dotted linear-gradient(45deg, #ffd700, #ff6b6b, #4ecdc4);
+            border-image: linear-gradient(45deg, #ffd700, #ff6b6b, #4ecdc4) 1;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3), 0 0 20px rgba(255, 215, 0, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .job::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+            transition: left 0.6s;
+        }
+        .job:hover::before {
+            left: 100%;
+        }
+        .job:hover {
+            transform: translateY(-15px) rotate(1deg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5), 0 0 40px rgba(255, 215, 0, 0.5);
+            border-color: #ffd700;
+        }
+        .job h3 {
+            margin: 0 0 15px 0;
+            color: #ffd700;
+            font-size: 1.5em;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        .job p {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        .job i {
+            margin-right: 10px;
+            color: #ffd700;
+        }
+        .job ul {
+            text-align: left;
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .job li {
+            margin: 5px 0;
+        }
+        .education, .skills {
+            background: rgba(255, 255, 255, 0.1);
+            margin: 30px 0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .education::before, .skills::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        .education:hover::before, .skills:hover::before {
+            left: 100%;
+        }
+        .education:hover, .skills:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.4);
+        }
+        .education h3, .skills h3 {
+            margin: 0 0 15px 0;
+            color: #ffd700;
+            font-size: 1.5em;
+        }
+        .education p, .skills ul {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        .education i, .skills i {
+            margin-right: 10px;
+            color: #ffd700;
+        }
+        .skills ul {
+            list-style: none;
+            padding: 0;
+        }
+        .skills li {
+            margin: 10px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+        .skills li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #ffd700;
+        }
+        footer {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="profile">
+            <img src="foto haikalhayyanata.jpg" alt="Foto Profil Haikal Hayyanata"> <!-- Ganti dengan path foto Anda -->
+            <div class="contact">
+                <p><i class="fas fa-envelope"></i> <a href="mailto:haikalhayyanata03@gmail.com">haikalhayyanata03@gmail.com</a></p>
+                <p><i class="fas fa-phone"></i> +62 895-3722-3047-5</p>
+                <p><i class="fas fa-map-marker-alt"></i> Tambun Utara, Bekasi</p>
+                <p><i class="fab fa-linkedin"></i> <a href="https://www.linkedin.com/in/haikal-hayyanata" target="_blank">LinkedIn</a></p>
+            </div>
+        </div>
+        <h1>Haikal Hayyanata</h1>
+        <div class="intro">
+            <p>Perkenalkan, Bapak/Ibu, nama saya Haikal Hayyanata. Bapak/Ibu bisa memanggil saya Haikal. Usia saya 21 tahun. Saya berasal dari Bekasi dan berdomisili di Bekasi.</p>
+            <p>Saya merupakan lulusan SMA dari Jurusan Ilmu Pengetahuan Alam. Alasan saya masuk ke jurusan IPA adalah karena saya tertarik pada kimia dan fisika, di mana setelah saya observasi, jurusan tersebut mempelajari berbagai hal yang bisa mendukung saya berkarir di berbagai bidang.</p>
+            <p>Saya lulus sekolah pada Maret tahun 2022.</p>
+        </div>
+    </header>
+    
+    <section id="education">
+        <h2 class="section-title">Pendidikan</h2>
+        <div class="education">
+            <h3><i class="fas fa-graduation-cap"></i> SMAN 1 TAMBUN UTARA - IPA</h3>
+            <p>Lulusan SMA Jurusan Ilmu Pengetahuan Alam, fokus pada kimia dan fisika untuk mendukung karir di berbagai bidang.</p>
+        </div>
+    </section>
+    
+    <section id="experience">
+        <h2 class="section-title">Pengalaman</h2>
+        <!-- Pengalaman Kerja QC -->
+        <div class="job">
+            <h3><i class="fas fa-check-circle"></i> Quality Control</h3>
+            <p><strong>Perusahaan:</strong> CV. BHAKTI SAHABAT JAYA</p>
+            <p><strong>Durasi:</strong> Sep 2022 - Des 2022</p>
+            <p><strong>Deskripsi:</strong></p>
+            <ul>
+                <li>Mengambil sampel cat dari mesin produksi sesuai prosedur yang telah ditetapkan.</li>
+                <li>Melakukan penilaian dan memastikan kesesuaian warna cat dengan standar.</li>
+                <li>Mengidentifikasi perbedaan atau ketidaksesuaian warna sekecil apa pun, kemudian melaporkannya kepada Leader Quality untuk penanganan lebih lanjut.</li>
+                <li>Menjaga kebersihan, kerapihan, serta keteraturan area meja kerja dan memastikan peralatan pendukung dalam kondisi baik.</li>
+                <li>Mematuhi prosedur kerja serta standar keselamatan saat melakukan pengecekan cat di area produksi.</li>
+            </ul>
+        </div>
+        
+        <!-- Pengalaman Kerja QA -->
+        <div class="job">
+            <h3><i class="fas fa-search"></i> Quality Assurance</h3>
+            <p><strong>Perusahaan:</strong> PT. SHARP ELECTRONICS INDONESIA</p>
+            <p><strong>Durasi:</strong> Mar 2023 - Des 2023</p>
+            <p><strong>Deskripsi:</strong></p>
+            <ul>
+                <li>Memastikan area kerja selalu dalam kondisi bersih, rapi, dan tertata sesuai standar operasional.</li>
+                <li>Melakukan pengambilan sampel dari main line sesuai prosedur yang telah ditetapkan.</li>
+                <li>Melaksanakan pengecekan sampel AC melalui pemeriksaan visual serta pengujian menggunakan alat ukur yang sesuai.</li>
+                <li>Pengukuran freon sesuai standar spesifikasi.</li>
+                <li>Pengukuran tegangan listrik untuk memastikan performa dan keamanan unit.</li>
+                <li>Pengukuran gap dan step antar part untuk memastikan keseragaman dan kualitas perakitan.</li>
+                <li>Pengukuran torsi pada komponen tertentu guna memastikan kekencangan sesuai standar.</li>
+                <li>Mengisi checklist pemeriksaan secara lengkap, akurat, dan berdasarkan hasil pengecekan aktual.</li>
+                <li>Melaporkan setiap temuan Non Good (NG) kepada Leader Quality secara cepat dan jelas untuk proses tindak lanjut.</li>
+                <li>Mengembalikan sampel ke main line sesuai alur dan ketentuan yang berlaku.</li>
+            </ul>
+        </div>
+        
+        <!-- Pengalaman Kerja Operator Filling Cup -->
+        <div class="job">
+            <h3><i class="fas fa-cogs"></i> Operator Filling Cup</h3>
+            <p><strong>Perusahaan:</strong> PT. TIRTA ALAM SEGAR</p>
+            <p><strong>Durasi:</strong> Agu 2024 - Sep 2024</p>
+            <p><strong>Deskripsi:</strong></p>
+            <ul>
+                <li>Mengoperasikan mesin filling cup sesuai prosedur kerja.</li>
+                <li>Menyiapkan bahan baku sebelum proses pengisian.</li>
+                <li>Memantau jalannya mesin selama proses produksi agar tetap stabil.</li>
+                <li>Mengontrol volume isi produk melalui pantauan visual dan setting mesin.</li>
+                <li>Mengatasi gangguan ringan pada mesin (misal: cup nyangkut, nozzle mampet, pengisian tidak stabil).</li>
+                <li>Menjaga kebersihan dan kerapian area kerja sebelum, selama, dan setelah produksi.</li>
+                <li>Membantu memastikan output produksi sesuai target harian.</li>
+                <li>Melakukan pengisian laporan produksi sederhana setiap akhir shift.</li>
+            </ul>
+        </div>
+    </section>
+    
+    <section id="skills">
+        <h2 class="section-title">Keterampilan</h2>
+        <div class="skills">
+            <ul>
+                <li>Mudah beradaptasi dengan lingkungan kerja dan sistem baru.</li>
+                <li>Teliti dan cermat dalam melakukan pengecekan visual.</li>
+                <li>Mampu menggunakan alat ukur seperti pengukur freon, voltmeter, alat ukur gap/step, dan torque meter.</li>
+                <li>Mampu bekerja sesuai prosedur dan standar operasional.</li>
+                <li>Disiplin dalam pencatatan dan pengisian checklist pemeriksaan.</li>
+                <li>Cepat memahami alur kerja dan tanggung jawab yang diberikan.</li>
+                <li>Mampu bekerja secara mandiri maupun dalam tim.</li>
+                <li>Komunikatif dalam menyampaikan temuan atau masalah kepada atasan.</li>
+            </ul>
+        </div>
+    </section>
+    
+    <footer>
+        <p>&copy; 2025 Haikal Hayyanata.</p>
+    </footer>
+    
+    <script>
+        // Animasi sederhana untuk scroll
+        window.addEventListener('scroll', () => {
+            const elements = document.querySelectorAll('.job, .education, .skills');
+            elements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        // Set initial opacity
+        document.querySelectorAll('.job, .education, .skills').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            el.style.transition = 'opacity 0.5s, transform 0.5s';
+        });
+    </script>
+</body>
+</html>
